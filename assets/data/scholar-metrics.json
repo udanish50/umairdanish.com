@@ -3,11 +3,11 @@
   "status": "live",
   "author_id": "vDmY-KUAAAAJ",
   "profile_url": "https://scholar.google.com/citations?hl=en&user=vDmY-KUAAAAJ",
-  "updated_at": "2026-11-28T20:55:20Z",
+  "updated_at": "2026-11-29T21:17:17Z",
   "metrics": {
     "citations": {
-      "all": 216,
-      "since_year": 215,
+      "all": 217,
+      "since_year": 216,
       "since_label": "Since 2021"
     },
     "h_index": {
@@ -33,7 +33,7 @@
     },
     {
       "year": 2026,
-      "citations": 112
+      "citations": 113
     }
   ],
   "articles": [
@@ -147,7 +147,7 @@
     },
     {
       "title": "Towards a unified evaluation framework: integrating human perception and metrics for AI-generated images",
-      "citations": 22,
+      "citations": 23,
       "year": "2025",
       "publication": "Multimedia Systems 31 (3), 180, 2025",
       "authors": "M Aziz, U Rehman, MU Danish, S Ali, AZ Abbasi",
