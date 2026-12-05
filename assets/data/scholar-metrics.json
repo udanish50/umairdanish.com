@@ -3,11 +3,11 @@
   "status": "live",
   "author_id": "vDmY-KUAAAAJ",
   "profile_url": "https://scholar.google.com/citations?hl=en&user=vDmY-KUAAAAJ",
-  "updated_at": "2026-12-04T21:29:09Z",
+  "updated_at": "2026-12-05T21:17:27Z",
   "metrics": {
     "citations": {
-      "all": 217,
-      "since_year": 216,
+      "all": 218,
+      "since_year": 217,
       "since_label": "Since 2021"
     },
     "h_index": {
@@ -33,7 +33,7 @@
     },
     {
       "year": 2026,
-      "citations": 113
+      "citations": 114
     }
   ],
   "articles": [
@@ -192,7 +192,7 @@
     },
     {
       "title": "Kolmogorov–Arnold recurrent network for short term load forecasting across diverse consumers. Energy Rep. 13: 713–727",
-      "citations": 5,
+      "citations": 6,
       "year": "2025",
       "publication": "",
       "authors": "MU Danish, K Grolinger",
