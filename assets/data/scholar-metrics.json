@@ -3,11 +3,11 @@
   "status": "live",
   "author_id": "vDmY-KUAAAAJ",
   "profile_url": "https://scholar.google.com/citations?hl=en&user=vDmY-KUAAAAJ",
-  "updated_at": "2026-12-11T06:35:52Z",
+  "updated_at": "2026-12-12T06:32:54Z",
   "metrics": {
     "citations": {
-      "all": 218,
-      "since_year": 217,
+      "all": 219,
+      "since_year": 218,
       "since_label": "Since 2021"
     },
     "h_index": {
@@ -33,7 +33,7 @@
     },
     {
       "year": 2026,
-      "citations": 114
+      "citations": 115
     }
   ],
   "articles": [
@@ -102,7 +102,7 @@
     },
     {
       "title": "Any-class presence likelihood for robust multi-label classification with abundant negative data",
-      "citations": 4,
+      "citations": 5,
       "year": "2026",
       "publication": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern …, 2026",
       "authors": "D Tissera, O Awadallah, MU Danish, A Sadhu, K Grolinger",
