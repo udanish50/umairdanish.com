@@ -3,7 +3,7 @@
   "status": "live",
   "author_id": "vDmY-KUAAAAJ",
   "profile_url": "https://scholar.google.com/citations?hl=en&user=vDmY-KUAAAAJ",
-  "updated_at": "2026-12-13T05:13:25Z",
+  "updated_at": "2026-12-14T04:23:56Z",
   "metrics": {
     "citations": {
       "all": 219,
@@ -20,7 +20,7 @@
       "since_year": 6,
       "since_label": "Since 2021"
     },
-    "article_count": 24
+    "article_count": 25
   },
   "citation_graph": [
     {
@@ -45,6 +45,15 @@
       "authors": "D Gholamiangonabadi, MU Danish, Z Chen, K Grolinger",
       "citation_id": "vDmY-KUAAAAJ:70eg2SAEIzsC",
       "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=vDmY-KUAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=vDmY-KUAAAAJ:70eg2SAEIzsC"
+    },
+    {
+      "title": "Effects of dopants and composite formulations on heat transfer and reaction kinetics in calcium hydroxide thermochemical energy storage",
+      "citations": 0,
+      "year": "2026",
+      "publication": "",
+      "authors": "A Rauf, AS Sabir, M Danish",
+      "citation_id": "vDmY-KUAAAAJ:rO6llkc54NcC",
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=vDmY-KUAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=vDmY-KUAAAAJ:rO6llkc54NcC"
     },
     {
       "title": "How Much Representational Work Does a Neural Network Require for a Clinical Prediction?",
