@@ -3,11 +3,11 @@
   "status": "live",
   "author_id": "vDmY-KUAAAAJ",
   "profile_url": "https://scholar.google.com/citations?hl=en&user=vDmY-KUAAAAJ",
-  "updated_at": "2026-12-14T04:23:56Z",
+  "updated_at": "2026-12-15T10:49:01Z",
   "metrics": {
     "citations": {
-      "all": 219,
-      "since_year": 218,
+      "all": 220,
+      "since_year": 219,
       "since_label": "Since 2021"
     },
     "h_index": {
@@ -29,17 +29,17 @@
     },
     {
       "year": 2025,
-      "citations": 84
+      "citations": 82
     },
     {
       "year": 2026,
-      "citations": 115
+      "citations": 118
     }
   ],
   "articles": [
     {
-      "title": "Autoencoder-Based clustered federated learning with importance-aware aggregation for sentiment analysis on non-iid data",
-      "citations": 2,
+      "title": "Autoencoder-based clustered federated learning with importance-aware aggregation for sentiment analysis on non-IID data",
+      "citations": 3,
       "year": "2026",
       "publication": "Machine Learning with Applications 26, 101046, 2026",
       "authors": "D Gholamiangonabadi, MU Danish, Z Chen, K Grolinger",
@@ -56,7 +56,7 @@
       "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=vDmY-KUAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=vDmY-KUAAAAJ:rO6llkc54NcC"
     },
     {
-      "title": "How Much Representational Work Does a Neural Network Require for a Clinical Prediction?",
+      "title": "How much representational work does a neural network require for a clinical prediction?",
       "citations": 0,
       "year": "2026",
       "publication": "Proceedings of the AAAI Symposium Series 10 (1), 1186-1194, 2026",
