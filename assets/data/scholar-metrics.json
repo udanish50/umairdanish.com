@@ -3,7 +3,7 @@
   "status": "live",
   "author_id": "vDmY-KUAAAAJ",
   "profile_url": "https://scholar.google.com/citations?hl=en&user=vDmY-KUAAAAJ",
-  "updated_at": "2026-12-16T06:33:35Z",
+  "updated_at": "2026-12-16T21:44:32Z",
   "metrics": {
     "citations": {
       "all": 220,
@@ -285,9 +285,9 @@
         "serpapi_link": "https://serpapi.com/search.json?engine=google_scholar_profiles&hl=en&mauthors=label%3Amechanistic_interpretability"
       },
       {
-        "title": "Explainable AI",
-        "link": "https://scholar.google.com/citations?view_op=search_authors&hl=en&mauthors=label:explainable_ai",
-        "serpapi_link": "https://serpapi.com/search.json?engine=google_scholar_profiles&hl=en&mauthors=label%3Aexplainable_ai"
+        "title": "Agentic AI",
+        "link": "https://scholar.google.com/citations?view_op=search_authors&hl=en&mauthors=label:agentic_ai",
+        "serpapi_link": "https://serpapi.com/search.json?engine=google_scholar_profiles&hl=en&mauthors=label%3Aagentic_ai"
       },
       {
         "title": "Human-AI Interaction",
