@@ -4,7 +4,14 @@ Academic website for Muhammad Umair Danish, PhD.
 
 ## Design
 
-V11.1 retains the V11 light, editorial academic system with Source Serif 4 for headings and Inter for interface/body text. The information architecture prioritizes identity, research impact, research areas, milestones, and collaboration.
+The portfolio uses a warm paper background, burgundy accents, and locally hosted Source Serif 4 and Inter fonts. The homepage features selected publications and news, followed by the dated Scholar snapshot, software, and contact information. The visitor map is on About.
+
+- `assets/css/folio.css` defines the shared typography, colors, responsive masthead, and homepage layout. Font licenses are in `assets/licenses/`.
+- Academic pages use a static masthead and footer, with search and mobile controls in `assets/js/site.js`. The system, light, dark, and night preferences are shared across pages.
+- The publication archive supports direct links such as `/publications.html?type=Journal` and `/publications.html?status=Accepted`.
+- Keep the selected publications and news in `index.html` in sync with their source records. Preserve the data attributes used by the scheduled Scholar refresh. The three SVG illustrations are conceptual, not plots of measured data.
+- Run `python3 quality/responsive/quiet_server.py 4173` at the repository root for local preview. In `quality/responsive`, install dependencies with `npm install`, then run `npx playwright install chromium` and `npm run test:full`. Use `PW_CHANNEL=chrome` with an installed Chrome browser.
+- Bump the cache identifier in `sw.js` when changing cached assets. GitHub Pages serves the repository root.
 
 ## Data
 

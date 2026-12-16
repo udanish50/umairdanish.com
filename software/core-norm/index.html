@@ -3,19 +3,37 @@
 <title>Core-Norm | Software — Muhammad Umair Danish</title>
 <meta name="description" content="Understand Core-Norm step by step, analyze your own CSV in the browser, compare normalization methods, verify public datasets, and inspect all 12,150 archived benchmark evaluations."/>
 <link rel="canonical" href="https://umairdanish.com/software/core-norm/"/><link href="/assets/images/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/manifest.webmanifest" rel="manifest"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=STIX+Two+Math&display=swap" rel="stylesheet"/>
+
 <link href="/assets/css/site.css" rel="stylesheet"/><link href="/assets/css/v11-academic.css" rel="stylesheet"/><link href="/assets/css/mobile-v13-1.css" rel="stylesheet"/><link href="/assets/css/software-v19.css" rel="stylesheet"/>
 <meta property="og:type" content="website"/><meta property="og:site_name" content="Muhammad Umair Danish"/><meta property="og:title" content="Core-Norm | Software"/><meta property="og:description" content="Understand, analyze, compare, and verify bounded invertible feature preprocessing."/><meta property="og:url" content="https://umairdanish.com/software/core-norm/"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Core-Norm","codeRepository":"https://github.com/udanish50/Core-Norm","programmingLanguage":"Python","author":{"@type":"Person","name":"Muhammad Umair Danish","url":"https://umairdanish.com/"},"license":"https://opensource.org/license/mit","description":"Bounded, asymmetric and invertible preprocessing for numeric machine-learning features."}</script><script>document.documentElement.classList.add('js')</script>
   <script id="v282-theme-boot">(()=>{try{const k='ud-appearance',a=new Set(['system','light','dark','night']);let m=localStorage.getItem(k);if(!a.has(m))m='system';const e=m==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=e;document.documentElement.style.colorScheme=e==='light'?'light':'dark';localStorage.setItem('theme',e==='night'?'dark':e)}catch(_){}})();</script>
   <link rel="stylesheet" href="/assets/css/site-responsive-v28-2.css?v=28.2.4">
+  <link rel="stylesheet" href="/assets/css/folio.css">
 </head><body data-page="software"><a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="container nav-shell">
-<a aria-label="Muhammad Umair Danish home" class="brand v11-brand" href="/"><span class="brand-name">Muhammad Umair Danish</span><span class="brand-role">Applied AI · Western University</span></a>
-<button aria-expanded="false" aria-label="Open navigation" class="menu-toggle"><span></span><span></span></button>
-<nav aria-label="Primary navigation" class="nav"><a class="nav-link" href="/research.html">Research</a><a class="nav-link" href="/publications.html">Publications</a><a class="nav-link active" href="/software.html" aria-current="page">Software</a>
-<a class="nav-link" href="/teaching.html">Teaching</a><a class="nav-link" href="/about.html">About</a><a class="nav-link" href="/contact.html">Contact</a><button aria-label="Search website" class="search-trigger v11-search"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m20.7 19.3-4.2-4.2a7.5 7.5 0 1 0-1.4 1.4l4.2 4.2 1.4-1.4ZM5 10.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0Z"></path></svg><span>Search</span><kbd>⌘K</kbd></button></nav>
-</div></header>
+<header class="mast">
+  <div class="wrap mast-row">
+    <a href="/" class="wordmark" aria-label="Muhammad Umair Danish home">Umair Danish</a>
+    <button class="hc-menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+    <nav class="hc-nav" id="primary" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/research.html">Research</a>
+      <a href="/publications.html">Publications</a>
+      <a href="/software.html" aria-current="page">Software</a>
+      <a href="/teaching.html">Teaching</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+    <div class="hc-header-actions">
+      <button class="find-site" type="button" aria-label="Search website" aria-keyshortcuts="Control+k Meta+k"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg></button>
+      <a class="hc-header-collab" href="/assets/docs/Muhammad_Umair_Danish_CV.pdf?v=20261120" aria-label="Download CV (PDF)" download><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> CV</a>
+    </div>
+  </div>
+</header>
+<dialog class="finder" aria-label="Search website">
+  <form method="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="Search website" placeholder="Search papers, software and more…" autofocus><button aria-label="Close search">×</button></form>
+  <div class="matches"></div>
+</dialog>
 <main id="main">
 <section class="cn-hero"><div class="container"><div class="cn-breadcrumb"><a href="/software.html">Software</a><span aria-hidden="true">→</span><span>Core-Norm</span></div><div class="cn-hero-grid"><div><p class="cn-kicker">OPEN SOFTWARE · EXPERIMENTAL METHOD</p><h1>Core-Norm</h1><p class="cn-deck">A two-coordinate normalization method for numeric features. It keeps the ordinary part of a value bounded in a <strong>central coordinate</strong> and stores only the extra tail magnitude in a separate <strong>residual coordinate</strong>—so extremes cannot dominate the main scale, yet their magnitude can still be recovered.</p><div class="cn-pills"><span class="cn-pill">Python · scikit-learn</span><span class="cn-pill">Browser analysis</span><span class="cn-pill">Baseline comparison</span><span class="cn-pill">GitHub-backed evidence</span></div><div class="cn-row cn-hero-actions"><a class="cn-btn primary" href="#analyze">Analyze a CSV</a><a class="cn-btn" href="#method-comparison">Compare methods</a><a class="cn-btn" href="#how-it-works">Understand the formula</a></div></div><aside class="cn-hero-note"><strong>What should I do here?</strong><ol class="cn-mini-steps"><li>Understand what <strong>central</strong> and <strong>residual</strong> mean.</li><li>Upload your own CSV and inspect feature diagnostics.</li><li>Compare Core-Norm with established scalers.</li><li>Verify public datasets and inspect every archived run.</li></ol></aside></div>
 <nav class="cn-local-nav" aria-label="Core-Norm page sections"><a href="#concept">Idea</a><a href="#how-it-works">Formula</a><a href="#analyze">Analyze</a><a href="#method-comparison">Compare</a><a href="#live-verification">Verify</a><a href="#all-runs">All runs</a></nav></div></section>
@@ -58,11 +76,13 @@
 <section class="cn-section" aria-labelledby="hci-title"><div class="container"><div class="cn-section-head"><div><p class="cn-section-kicker">INTERACTION &amp; ACCESSIBILITY</p><h2 id="hci-title">Designed so the method can be understood before it is trusted.</h2></div><p class="cn-section-intro">The interface uses progressive disclosure, explicit labels, keyboard-visible focus, text-plus-color status cues, readable mathematical typography, responsive tables, and plain-language explanations alongside formulas. It is designed toward accessible web interaction patterns; this is not presented as a formal accessibility certification.</p></div><div class="cn-proof-grid"><article class="cn-proof"><h3>Recognition over recall</h3><p>Central and residual are defined next to the first place they appear, with a worked example and a compact symbol reference.</p></article><article class="cn-proof"><h3>Immediate feedback</h3><p>Upload, GitHub verification, comparison loading, and inverse checks all expose clear status messages rather than silently changing the page.</p></article><article class="cn-proof"><h3>Evidence separated by claim</h3><p>Your-data diagnostics, mathematical verification, and predictive benchmark performance are kept in separate sections to reduce interpretation errors.</p></article></div></div></section>
 
 <section class="container cn-cta"><div><p class="cn-section-kicker">SOURCE &amp; REPRODUCIBILITY</p><h2>Inspect the implementation behind the interface.</h2><p>The public repository contains the Python implementation, tests, archived benchmark rows, dataset manifests, live-verification ledger, CI workflows, derivation, limitations, and citation metadata.</p></div><div class="cn-row"><a class="cn-btn primary" href="https://github.com/udanish50/Core-Norm" target="_blank" rel="noopener">Core-Norm on GitHub ↗</a><a class="cn-btn" href="/software.html">All Software</a></div></section>
-</main><div aria-hidden="true" class="command-palette"><div class="command-backdrop"></div><section aria-label="Search website" aria-modal="true" class="command-dialog" role="dialog"><div class="command-input-wrap"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m20.7 19.3-4.2-4.2a7.5 7.5 0 1 0-1.4 1.4l4.2 4.2 1.4-1.4ZM5 10.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0Z"></path></svg><input aria-label="Search website" autocomplete="off" class="command-input" placeholder="Search publications, research, teaching, news…" type="search"/><kbd>Esc</kbd></div><div class="command-results" role="listbox"><p class="command-empty">Start typing to search the site.</p></div></section></div><footer class="site-footer v11-footer"><div class="container footer-grid">
-<div><h2>Muhammad Umair Danish, PhD</h2><p>Applied AI · Explainable AI · Machine Learning</p></div>
-<div class="footer-nav"><a href="/research.html">Research</a><a href="/publications.html">Publications</a><a href="/software.html">Software</a><a href="/teaching.html">Teaching</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/news.html">News</a><a href="/collaborators.html">Collaborators</a><a href="/cv.html">CV</a></div>
-<div class="footer-profiles"><a href="https://scholar.google.com/citations?hl=en&amp;user=vDmY-KUAAAAJ" rel="noopener" target="_blank">Google Scholar</a><a href="https://github.com/udanish50" rel="noopener" target="_blank">GitHub</a><a href="https://www.linkedin.com/in/muhammad-umair-danish-849045203/" rel="noopener" target="_blank">LinkedIn</a><a href="https://orcid.org/0009-0005-5728-3587" rel="noopener" target="_blank">ORCID</a></div>
-</div><div class="container footer-bottom"><span>© 2026 Muhammad Umair Danish</span><a href="mailto:mdanish3@uwo.ca">mdanish3@uwo.ca</a></div></footer>
-<script src="/assets/js/site.js" defer></script><script src="/assets/js/scholar-live.js" defer></script><script src="/assets/js/core-norm-engine.js" defer></script><script src="/assets/js/core-norm-app.js" defer></script><script src="/assets/js/core-norm-evidence.js" defer></script>
+</main><footer class="end">
+  <div class="wrap">
+    <div><a class="wordmark" href="/">Umair Danish</a><a href="mailto:mdanish3@uwo.ca">mdanish3@uwo.ca</a></div>
+    <nav aria-label="More pages"><a href="/cv.html">Academic CV</a><a href="/news.html">News</a><a href="/collaborators.html">Collaborators</a><a href="/tools/">Tools</a><a href="/contact.html">Contact</a></nav>
+    <div class="credit"><span>© 2026 Muhammad Umair Danish</span><a href="#main">Back to top ↑</a></div>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=37" defer></script><script src="/assets/js/core-norm-engine.js" defer></script><script src="/assets/js/core-norm-app.js" defer></script><script src="/assets/js/core-norm-evidence.js" defer></script>
   <script src="/assets/js/site-theme-v28-2.js?v=28.2.4" defer></script>
 </body></html>

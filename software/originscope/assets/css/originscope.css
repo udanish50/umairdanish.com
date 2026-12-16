@@ -35,3 +35,17 @@ h1,h2,h3,.method-panel h2,.result-head h2,.section h2,.research-card h3,.callout
 .metric strong,.metric-mini strong,.score-card strong{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 .auth-dialog h2{font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.08}
 @media(max-width:620px){.hero h1{font-size:clamp(2.55rem,14vw,3.45rem);line-height:.98}.section h2{font-size:clamp(1.9rem,10vw,2.65rem)}}
+
+/* Allow the analyzer controls to wrap on compact phones. */
+@media (max-width:620px) {
+  .shell.workspace { margin-inline:auto; grid-template-columns:minmax(0,1fr) }
+  .workspace .panel,.mode-switch button,.gpu-status>div { min-width:0; overflow-wrap:anywhere }
+  .mode-switch { width:100% }
+  .mode-switch button { flex:1; padding-inline:7px }
+  .gpu-status { grid-template-columns:auto minmax(0,1fr) }
+  .gpu-status button { grid-column:2 }
+  button,.text-button,.btn.btn-small { min-height:44px }
+}
+@media (min-width:621px) {
+  .hero h1 { font-size:clamp(2.9rem,5vw,4rem) }
+}

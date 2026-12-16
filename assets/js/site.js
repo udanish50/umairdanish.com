@@ -1,20 +1,96 @@
 (() => {
-  const root=document.documentElement; root.dataset.theme='light'; localStorage.removeItem('ud-theme');
-  const header=document.querySelector('.site-header');
-  const menu=document.querySelector('.menu-toggle'); const nav=document.querySelector('.nav');
-  const closeMenu=()=>{nav?.classList.remove('open');menu?.setAttribute('aria-expanded','false');document.body.classList.remove('nav-open')};
-  menu?.addEventListener('click',()=>{const open=nav?.classList.toggle('open')||false;menu.setAttribute('aria-expanded',String(open));document.body.classList.toggle('nav-open',open)});
-  nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-  addEventListener('resize',()=>{if(innerWidth>900)closeMenu()}); addEventListener('scroll',()=>header?.classList.toggle('is-scrolled',scrollY>24),{passive:true});
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduced&&'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
-  document.querySelectorAll('.copy-text').forEach(btn=>btn.addEventListener('click',async()=>{const original=btn.textContent;try{await navigator.clipboard.writeText(btn.dataset.copy||'');btn.textContent='Copied';btn.setAttribute('aria-label','Copied to clipboard');setTimeout(()=>{btn.textContent=original;btn.removeAttribute('aria-label')},1600)}catch(e){btn.textContent=btn.dataset.copy||original}}));
-  const palette=document.querySelector('.command-palette'),input=document.querySelector('.command-input'),results=document.querySelector('.command-results');let index=[];
-  async function getIndex(){if(index.length)return index;try{index=await(await fetch('/assets/data/search-index.json')).json()}catch(e){}return index}
-  async function openPalette(){palette?.classList.add('open');palette?.setAttribute('aria-hidden','false');await getIndex();setTimeout(()=>input?.focus(),20)}
-  function closePalette(){palette?.classList.remove('open');palette?.setAttribute('aria-hidden','true')}
-  document.querySelectorAll('.search-trigger').forEach(b=>b.addEventListener('click',openPalette));document.querySelector('.command-backdrop')?.addEventListener('click',closePalette);
-  addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette()}if(e.key==='Escape'){closePalette();closeMenu()}});
-  input?.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();if(!q){results.innerHTML='<p class="command-empty">Start typing to search the site.</p>';return}const found=index.filter(x=>[x.title,x.summary,...(x.tags||[])].join(' ').toLowerCase().includes(q)).slice(0,10);results.innerHTML=found.length?found.map(x=>`<a class="command-result" href="${x.url}"><span>${x.kind}</span><strong>${x.title}</strong><p>${x.summary}</p></a>`).join(''):'<p class="command-empty">No results found.</p>'});
-  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+  const toggle = document.querySelector('.hc-menu-toggle');
+  const nav = document.querySelector('#primary');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  }
+  toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.mast') || event.target.closest('.mast a')) setMenu(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!event.target.closest('.mast')) setMenu(false);
+  });
+  matchMedia('(max-width:960px)').addEventListener('change', () => setMenu(false));
+  document.querySelectorAll('.reveal').forEach(item => item.classList.add('visible'));
+  document.querySelectorAll('.copy-text').forEach(button => {
+    const label = button.textContent;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.textContent = 'Copied';
+        setTimeout(() => { button.textContent = label; }, 1700);
+      } catch {
+        button.textContent = button.dataset.copy;
+      }
+    });
+  });
+
+  const finder = document.querySelector('.finder');
+  const field = finder.querySelector('input');
+  const matches = finder.querySelector('.matches');
+  let records;
+  function render() {
+    const query = field.value.toLowerCase().trim();
+    matches.replaceChildren();
+    if (!records) return;
+    const hits = records.filter(item => !query ||
+      [item.title, item.summary, ...item.tags || []].join(' ').toLowerCase().includes(query)
+    ).slice(0, 12);
+    if (!hits.length) matches.textContent = 'No results. Try a different title or keyword.';
+    for (const item of hits) {
+      const link = document.createElement('a');
+      const kind = document.createElement('small');
+      kind.textContent = item.kind;
+      link.href = item.url;
+      link.append(kind, item.title);
+      matches.append(link);
+    }
+  }
+  async function openSearch() {
+    setMenu(false);
+    finder.showModal();
+    field.select();
+    if (!records) {
+      matches.textContent = 'Loading search…';
+      try {
+        const response = await fetch('/assets/data/search-index.json');
+        if (!response.ok) throw Error();
+        records = await response.json();
+      } catch {
+        matches.textContent = 'Could not load search. Close and reopen to retry.';
+        return;
+      }
+    }
+    render();
+  }
+  document.querySelector('.find-site').addEventListener('click', openSearch);
+  field.addEventListener('input', render);
+  finder.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      finder.close();
+    } else if (event.key === 'Enter' && event.target === field) {
+      event.preventDefault();
+      matches.querySelector('a')?.click();
+    }
+  });
+  finder.addEventListener('click', event => {
+    if (event.target === finder || event.target.closest('a')) finder.close();
+  });
+  window.addEventListener('keydown', event => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      openSearch();
+    }
+    if (event.key === 'Escape' && !event.defaultPrevented && nav.classList.contains('open')) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
 })();

@@ -76,3 +76,36 @@ for(const viewport of viewports){
   }
  });
 }
+
+// Verify user journeys in addition to the viewport matrix.
+for (const width of [390, 1440]) {
+  test(`Portfolio navigation and archive filters at ${width}px`, async ({ page }) => {
+    await isolateExternalNetwork(page);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Search website' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Search website' });
+    await dialog.getByRole('searchbox').fill('Linear Lens');
+    await expect(dialog.locator('a[href="/publications/linear-lens/"]')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    if (width === 390) await page.getByLabel('Open navigation').click();
+    await page.getByRole('navigation', { name: 'Primary navigation' })
+      .getByRole('link', { name: 'Publications' }).click();
+    const data = await (await page.request.get('/assets/data/publications.json')).json();
+    const articles = page.locator('.archive-paper');
+    await expect(articles).toHaveCount(data.length);
+    await page.getByLabel('Search publications').fill('Linear Lens');
+    await expect(articles).toHaveCount(data.filter(p => /linear lens/i.test(p.title)).length);
+    await page.getByLabel('Search publications').clear();
+    for (const label of ['Journal', 'Conference', 'Accepted']) {
+      const filter = page.getByRole('button', { name: label, exact: true });
+      await filter.click();
+      await expect(filter).toHaveAttribute('aria-pressed', 'true');
+      await expect(articles).toHaveCount(data.filter(p => p.type === label || p.status === label).length);
+    }
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Accepted', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(articles).toHaveCount(data.filter(p => p.status === 'Accepted').length);
+  });
+}
