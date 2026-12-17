@@ -105,6 +105,8 @@
   async function softwareAndGithub(pubs){
     const codeRepos=[...new Set(pubs.map(p=>p.code).filter(Boolean).filter(u=>u.includes('github.com/udanish50/')))];
     qsa('[data-v14-code-repos]').forEach(el=>el.textContent=String(codeRepos.length));
+    const papersWithCode=pubs.filter(p=>p.code).length;
+    qsa('[data-papers-with-code]').forEach(el=>el.textContent=String(papersWithCode));
     const implementations=codeRepos.filter(u=>repoNameFromUrl(u).toLowerCase()!=='midipy').length;
     qsa('[data-v14-implementations]').forEach(el=>el.textContent=String(implementations));
     const pypi=await pypiData();

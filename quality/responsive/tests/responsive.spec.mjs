@@ -109,3 +109,38 @@ for (const width of [390, 1440]) {
     await expect(articles).toHaveCount(data.filter(p => p.status === 'Accepted').length);
   });
 }
+
+for (const width of [390, 1440]) {
+  test(`Research topics open matching publications at ${width}px`, async ({page}) => {
+    await isolateExternalNetwork(page);
+    await page.setViewportSize({width, height:900});
+    const papers = await (await page.request.get('/assets/data/publications.json')).json();
+    await page.goto('/');
+    await page.locator('.discipline a').click();
+    await expect(page).toHaveURL(/\/research\.html$/);
+    const topics = await page.locator('.research-theme').evaluateAll(nodes => nodes.map(n => n.id));
+    expect(topics).toHaveLength(4);
+    for (const topic of topics) {
+      await page.locator(`.area-jumps a[href="#${topic}"]`).click();
+      const section = page.locator('#' + topic);
+      const expected = papers.filter(p => p.areas?.includes(topic));
+      expect(expected.length).toBeGreaterThan(0);
+      const links = await section.locator('.method-line a, .representative a').evaluateAll(nodes => nodes.map(n => n.pathname));
+      expect(links.length).toBeGreaterThan(3);
+      for (const link of links) expect(expected.map(p => '/publications/' + p.slug + '/')).toContain(link);
+      await section.locator('.area-link').click();
+      await expect(page.locator('#publication-area')).toHaveValue(topic);
+      await expect(page.locator('.archive-paper')).toHaveCount(expected.length);
+      await page.locator('#publication-code').check();
+      await expect(page.locator('.archive-paper')).toHaveCount(expected.filter(p => p.code).length);
+      await page.reload();
+      await expect(page.locator('#publication-code')).toBeChecked();
+      await page.locator('#publication-code').uncheck();
+      await page.locator('#publication-area').selectOption('');
+      await expect(page.locator('.archive-paper')).toHaveCount(papers.length);
+      await page.goto('/research.html');
+    }
+    await page.locator('.method-line a').first().click();
+    await expect(page).toHaveURL(/\/publications\/linear-lens\/$/);
+  });
+}

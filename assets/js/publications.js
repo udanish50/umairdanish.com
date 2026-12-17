@@ -5,6 +5,11 @@
   const sort=document.getElementById('publication-sort');
   let pubs=[],filter='all',live=[];
   const params = new URLSearchParams(location.search);
+  const area = document.getElementById('publication-area');
+  const code = document.getElementById('publication-code');
+  area.value = params.get('area') || '';
+  if (area.selectedIndex < 0) area.value = '';
+  code.checked = params.get('resource') === 'code';
   const preset = params.get('status') || params.get('type');
   const buttons = [...document.querySelectorAll('.filter-chip')];
   if (buttons.some(b => b.dataset.filter === preset)) filter = preset;
@@ -20,16 +25,32 @@
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
     });
-    const q=(search?.value||'').trim().toLowerCase(); let arr=pubs.filter(p=>{const typeMatch=filter==='all'||(filter==='Accepted'?p.status==='Accepted':p.type===filter);const text=[p.title,p.authors,p.venue,p.topic,p.status,p.year].join(' ').toLowerCase();return typeMatch&&(!q||text.includes(q))}); const mode=sort?.value||'impact'; if(mode==='newest')arr.sort((a,b)=>b.year-a.year); else if(mode==='oldest')arr.sort((a,b)=>a.year-b.year); else if(mode==='citations')arr.sort((a,b)=>citations(b)-citations(a)||b.year-a.year); else arr.sort((a,b)=>(citations(b)*1000+b.year)-(citations(a)*1000+a.year)); list.innerHTML=arr.map(card).join('') || '<p>No publications match. Try a different search or filter.</p>'; if(count)count.textContent=`${arr.length} publication${arr.length===1?'':'s'}`; dispatchEvent(new CustomEvent('publications:rendered',{detail:{count:arr.length}}))}
+    const q = search.value.trim().toLowerCase();
+    const arr = pubs.filter(p => {
+      if (area.value && !p.areas?.includes(area.value)) return false;
+      if (code.checked && !p.code) return false;
+      if (filter !== 'all' && (filter === 'Accepted' ? p.status : p.type) !== filter) return false;
+      const text = [p.title, p.authors, p.venue, p.topic, p.status, p.year].join(' ');
+      return !q || text.toLowerCase().includes(q);
+    });
+    const mode=sort?.value||'impact'; if(mode==='newest')arr.sort((a,b)=>b.year-a.year); else if(mode==='oldest')arr.sort((a,b)=>a.year-b.year); else if(mode==='citations')arr.sort((a,b)=>citations(b)-citations(a)||b.year-a.year); else arr.sort((a,b)=>(citations(b)*1000+b.year)-(citations(a)*1000+a.year)); list.innerHTML=arr.map(card).join('') || '<p>No publications match. Try a different search or filter.</p>'; if(count)count.textContent=`${arr.length} publication${arr.length===1?'':'s'}`; dispatchEvent(new CustomEvent('publications:rendered',{detail:{count:arr.length}}))}
   Promise.all([fetch('/assets/data/publications.json').then(r=>r.json()),fetch('/assets/data/scholar-metrics.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([p,s])=>{pubs=p;live=s.articles||[];render()});
-  search?.addEventListener('input',render); sort?.addEventListener('change',render); buttons.forEach(button => button.addEventListener('click', () => {
-    filter = button.dataset.filter;
+  function updateFilters() {
     const url = new URL(location.href);
-    url.searchParams.delete('type');
-    url.searchParams.delete('status');
+    for (const key of ['type', 'status', 'area', 'resource']) url.searchParams.delete(key);
     if (filter !== 'all') url.searchParams.set(filter === 'Accepted' ? 'status' : 'type', filter);
+    if (area.value) url.searchParams.set('area', area.value);
+    if (code.checked) url.searchParams.set('resource', 'code');
     history.replaceState(null, '', url);
     render();
+  }
+  search.addEventListener('input', render);
+  sort.addEventListener('change', render);
+  area.addEventListener('change', updateFilters);
+  code.addEventListener('change', updateFilters);
+  buttons.forEach(button => button.addEventListener('click', () => {
+    filter = button.dataset.filter;
+    updateFilters();
   }));
   addEventListener('scholar:loaded',e=>{live=e.detail.articles||[];render()});
 })();
