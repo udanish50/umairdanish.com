@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 152" fill="none">
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".9" fill="#b76f34" opacity=".3"/></pattern>
+    <g id="node" stroke="#83431b" stroke-width="1.5"><circle r="5" fill="#fff8f0"/><circle r="1" fill="#83431b"/></g>
+  </defs>
+  <rect width="204" height="152" fill="#f9eddf"/>
+  <rect x="10" y="10" width="184" height="132" fill="url(#grid)"/>
+  <g stroke="#b37140" opacity=".6" stroke-width="1.3">
+    <path d="M22 37C39 37 42 64 55 68S78 19 102 28C140 42 151 32 182 76"/>
+    <path d="M22 115C41 115 38 100 51 109S65 139 102 124C132 111 150 122 182 76"/>
+    <path d="M22 37Q45 45 59 82T102 124M22 115C67 104 39 35 102 28"/>
+  </g>
+  <path d="M22 115C44 115 42 53 57 73S85 107 102 76" stroke="#b37140" stroke-width="1.5"/>
+  <path d="M22 37C48 54 41 17 61 36S77 89 102 76C132 63 125 30 142 75S168 80 182 76" stroke="#944117" stroke-width="2.8"/>
+  <use href="#node" x="22" y="37"/><use href="#node" x="22" y="115"/><use href="#node" x="102" y="28"/>
+  <use href="#node" x="102" y="76"/><use href="#node" x="102" y="124"/><use href="#node" x="182" y="76"/>
+</svg>

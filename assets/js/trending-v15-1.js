@@ -4,15 +4,6 @@
   const API = 'https://umairdanish-reader-reactions.umairdanish.workers.dev';
   const VISITOR_KEY = 'ud-paper-reader:v15-1:visitor-id';
 
-  // Display-only launch baselines. They are never written to D1.
-  const PAPERS = [
-    { slug: 'physics-guided-memory-network', title: 'Physics-Guided Memory Network', baseline: 12 },
-    { slug: 'linear-lens', title: 'Linear Lens', baseline: 9 },
-    { slug: 'glips', title: 'GLIPS', baseline: 7 },
-    { slug: 'hypernetworks-learnable-kernels', title: 'Hypernetworks + Learnable Kernels', baseline: 5 },
-    { slug: 'kolmogorov-arnold-recurrent-network', title: 'Kolmogorov–Arnold Recurrent Network', baseline: 3 }
-  ];
-
   function visitorId() {
     try {
       let id = localStorage.getItem(VISITOR_KEY);
@@ -77,27 +68,13 @@
     return `${p.year}-${p.month}`;
   }
 
-  function findTrendingRoot() {
-    const phrases = ['trending on this site', 'most-read papers this month', 'reader interest this month'];
-    const candidates = [...document.querySelectorAll('section, article, aside, div')]
-      .filter(el => phrases.some(p => (el.textContent || '').toLowerCase().includes(p)))
-      .sort((a, b) => (a.textContent || '').length - (b.textContent || '').length);
-    return candidates[0] || null;
-  }
-
-  function prettyTitle(slug) {
-    return slug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : w).join(' ');
-  }
-
-  function render(root, realCounts = new Map(), live = true) {
-    const known = new Map(PAPERS.map(p => [p.slug, p]));
-    const rows = PAPERS.map(p => ({ ...p, real: realCounts.get(p.slug) || 0 }));
-    for (const [slug, real] of realCounts) {
-      if (!known.has(slug)) rows.push({ slug, title: prettyTitle(slug), baseline: 0, real });
-    }
-    rows.forEach(row => { row.display = row.baseline + row.real; });
-    rows.sort((a, b) => b.display - a.display || a.title.localeCompare(b.title));
-    const top = rows.slice(0, 5);
+  function render(root, papers, counts) {
+    const top = papers.map(p => ({...p, display: counts.get(p.slug)}))
+      .filter(p => Number.isSafeInteger(p.display) && p.display > 0)
+      .sort((a, b) => b.display - a.display || a.title.localeCompare(b.title))
+      .slice(0, 5);
+    if (!top.length) return;
+    root.closest('section').hidden = false;
 
     root.classList.add('ud-trending-v15-1');
     root.innerHTML = `
@@ -105,7 +82,7 @@
         <div class="ud-trending-head">
           <div>
             <p class="ud-trending-kicker">TRENDING ON THIS SITE</p>
-            <h2>Reader interest this month</h2>
+            <h2 id="reader-interest-heading">Most-read papers</h2>
             <p class="ud-trending-intro">See which research is attracting attention across the site.</p>
           </div>
           <div class="ud-trending-month">${monthLabel()}</div>
@@ -118,35 +95,33 @@
                 <span class="ud-trending-title">${paper.title}</span>
                 <span class="ud-trending-meta">Research paper</span>
               </a>
-              <span class="ud-trending-score" title="Launch baseline + real daily readership activity">
+              <span class="ud-trending-score">
                 <strong>${paper.display.toLocaleString()}</strong>
-                <small>interest</small>
+                <small>${paper.display === 1 ? 'visit' : 'visits'}</small>
               </span>
             </li>`).join('')}
         </ol>
         <div class="ud-trending-note">
-          <span class="ud-trending-live ${live ? 'is-live' : ''}">${live ? 'Live' : 'Baseline'}</span>
-          <span>A small launch baseline is combined with privacy-conscious readership activity. You can revisit any paper as often as you like; each browser contributes at most one new activity signal per paper per day.</span>
+          Each browser counts once per paper per day.
         </div>
       </div>`;
   }
 
   async function renderTrending() {
-    const root = findTrendingRoot();
+    const root = document.querySelector('[data-reader-interest-root]');
     if (!root) return;
-    render(root, new Map(), false);
     try {
-      const data = await api(`/trending?month=${encodeURIComponent(monthKey())}`);
-      const counts = new Map((data.counts || []).map(row => [row.slug, Number(row.real_count) || 0]));
-      render(root, counts, true);
-    } catch (_) {}
+      const [data, papers] = await Promise.all([
+        api(`/trending?month=${encodeURIComponent(monthKey())}`),
+        fetch('/assets/data/publications.json').then(response => response.json())
+      ]);
+      const counts = new Map((data.counts || []).map(row => [row.slug, Number(row.real_count)]));
+      render(root, papers, counts);
+    } catch (_) {
+      // Omit the list if monthly readership data is unavailable.
+    }
   }
 
-  function start() {
-    recordVisit().finally(renderTrending);
-  }
-
-  window.addEventListener('reader-visit:recorded', renderTrending);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
-  else start();
+  recordVisit();
+  renderTrending();
 })();

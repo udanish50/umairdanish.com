@@ -4,12 +4,14 @@ Academic website for Muhammad Umair Danish, PhD.
 
 ## Design
 
-The portfolio uses a warm paper background, burgundy accents, and locally hosted Source Serif 4 and Inter fonts. The homepage features selected publications and news, followed by the dated Scholar snapshot, software, and contact information. The visitor map is on About.
+The portfolio uses a white background, a deep blue-green introduction, teal links, and locally hosted Source Serif 4 and Inter fonts. The homepage features selected publications and news, followed by the dated Scholar snapshot, software, and contact information. The visitor map is on About.
 
 - `assets/css/folio.css` defines the shared typography, colors, responsive masthead, and homepage layout. Font licenses are in `assets/licenses/`.
 - Academic pages use a static masthead and footer, with search and mobile controls in `assets/js/site.js`. The system, light, dark, and night preferences are shared across pages.
 - The publication archive supports direct links such as `/publications.html?type=Journal` and `/publications.html?status=Accepted`.
-- Keep the selected publications and news in `index.html` in sync with their source records. Preserve the data attributes used by the scheduled Scholar refresh. The three SVG illustrations are conceptual, not plots of measured data.
+- Keep the selected publications and news in `index.html` in sync with their source records. Preserve the data attributes used by the scheduled Scholar refresh. The four SVG illustrations are conceptual diagrams. The short project names also appear in the publication search index.
+- After editing publication metadata, run `python3 scripts/build_citations.py` to update the full bibliography and each paper’s citation block. New paper pages need a `<div id="citation"></div>` placeholder. The Cite links open a single record from that bibliography or fall back to the paper page.
+- The monthly readership list only appears when recorded visits are available.
 - Run `python3 quality/responsive/quiet_server.py 4173` at the repository root for local preview. In `quality/responsive`, install dependencies with `npm install`, then run `npx playwright install chromium` and `npm run test:full`. Use `PW_CHANNEL=chrome` with an installed Chrome browser.
 - Bump the cache identifier in `sw.js` when changing cached assets. GitHub Pages serves the repository root.
 

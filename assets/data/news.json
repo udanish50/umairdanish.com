@@ -1,5 +1,35 @@
 [
   {
+    "date": "2026-12-11",
+    "display": "December 2026",
+    "kind": "Conference",
+    "featured": true,
+    "title": "Interpretable by Design at AIAT 2026",
+    "summary": "Our paper on tracing predictions in memory-forensic malware detection was accepted for publication and oral presentation at AIAT 2026 in Tokyo, Japan.",
+    "link": "/publications/traceable-kan-malware/",
+    "image": "traceable.svg"
+  },
+  {
+    "date": "2026-11-06",
+    "display": "November 2026",
+    "kind": "Publication",
+    "featured": true,
+    "title": "Clinical prediction study published in the AAAI Symposium Series",
+    "summary": "Umair Rehman, A. Narayan, and I studied how much representational work a neural network requires to make a clinical prediction.",
+    "link": "/publications/representational-work-clinical/",
+    "image": "default.svg"
+  },
+  {
+    "date": "2026-10-01",
+    "display": "October 2026",
+    "kind": "Acceptance",
+    "featured": true,
+    "title": "IEEE CogMI 2026 accepts our paper on explanation intent",
+    "summary": "Our study asks how the reason someone seeks an explanation affects their use of a neural network’s predictions.",
+    "link": "/publications/explanation-intent-xai/",
+    "image": "explanation-modalities.svg"
+  },
+  {
     "date": "2026-08-05",
     "display": "August 2026",
     "kind": "Acceptance",

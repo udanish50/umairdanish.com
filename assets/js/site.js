@@ -23,7 +23,10 @@
         button.textContent = 'Copied';
         setTimeout(() => { button.textContent = label; }, 1700);
       } catch {
-        button.textContent = button.dataset.copy;
+        const code = button.closest('.paper-bib')?.querySelector('code');
+        if (code) getSelection().selectAllChildren(code);
+        button.textContent = code ? 'Selected for copying' : button.dataset.copy;
+        setTimeout(() => { button.textContent = label; }, 2500);
       }
     });
   });

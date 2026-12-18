@@ -272,7 +272,9 @@ def sync_html_metrics(payload: dict[str, Any], journals: int, conferences: int) 
                          lambda m: m[1] + str(journals + conferences), content)
         content = re.sub(r'(data-live-status>)[^<]*',
                          lambda m: m[1] + 'Scholar snapshot · ' + label, content)
-        patterns = {"karn": r"Kolmogorov.*Arnold recurrent network",
+        patterns = {"hyperenergy": r"Leveraging hypernetworks and learnable kernels",
+                    "pgmn": r"Physics.guided memory network for building energy",
+                    "karn": r"Kolmogorov.*Arnold recurrent network",
                     "glips": r"Global.local image perceptual score",
                     "unified": r"Towards a unified evaluation framework"}
         for key, pattern in patterns.items():

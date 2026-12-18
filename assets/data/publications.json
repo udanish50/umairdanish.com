@@ -246,7 +246,8 @@
     "pdf": "/assets/papers/glips-author-accepted-manuscript.pdf",
     "pdf_kind": "Author accepted manuscript",
     "pdf_note": "TechRxiv cover page removed; IEEE accepted-author manuscript retained unchanged.",
-    "scholar_citation_id": "vDmY-KUAAAAJ:IWHjjKOFINEC"
+    "scholar_citation_id": "vDmY-KUAAAAJ:IWHjjKOFINEC",
+    "short_name": "GLIPS"
   },
   {
     "slug": "kolmogorov-arnold-recurrent-network",
@@ -271,7 +272,8 @@
     "pdf_source": "https://www.eng.uwo.ca/electrical/faculty/grolinger_k/docs/KARN-published.pdf",
     "pdf_local": true,
     "pdf_license": "CC BY-NC-ND 4.0",
-    "scholar_citation_id": "vDmY-KUAAAAJ:dhFuZR0502QC"
+    "scholar_citation_id": "vDmY-KUAAAAJ:dhFuZR0502QC",
+    "short_name": "KARN"
   },
   {
     "slug": "physics-guided-memory-network",
@@ -293,7 +295,8 @@
     "visual": "papers/pgmn-paper-figure.webp",
     "visual_note": "Graphical abstract from the paper; displayed under CC BY-NC 4.0.",
     "pdf": "/assets/papers/pgmn.pdf",
-    "scholar_citation_id": "vDmY-KUAAAAJ:TQgYirikUcIC"
+    "scholar_citation_id": "vDmY-KUAAAAJ:TQgYirikUcIC",
+    "short_name": "PGMN"
   },
   {
     "slug": "rootsolver",
@@ -410,7 +413,8 @@
     "pdf_source": "https://www.eng.uwo.ca/electrical/faculty/grolinger_k/docs/HyperEnergy__-for-upload.pdf",
     "pdf_local": false,
     "pdf_host": "Western University",
-    "scholar_citation_id": "vDmY-KUAAAAJ:R3hNpaxXUhUC"
+    "scholar_citation_id": "vDmY-KUAAAAJ:R3hNpaxXUhUC",
+    "short_name": "HyperEnergy"
   },
   {
     "slug": "clustered-federated-learning",
@@ -461,16 +465,18 @@
     "title": "Interpretable by Design: Traceable Edge-Function Kolmogorov–Arnold Networks for Memory-Forensic Malware Detection",
     "authors": "M. U. Danish, F. Iqbal, B. C. M. Fung, and A. Marrington",
     "venue": "2026 6th International Conference on Artificial Intelligence and Application Technologies (AIAT)",
-    "details": "Accepted for publication and oral presentation · Tokyo, Japan · December 2026",
+    "details": "Accepted for publication and oral presentation · Tokyo, Japan · December 11–13, 2026",
     "topic": "Interpretability",
-    "featured": false,
+    "featured": true,
     "doi": "",
     "link": "",
     "code": "",
     "award": "",
-    "visual": "default.svg",
-    "summary": "",
-    "metadata_source": "Author CV, updated November 2026"
+    "visual": "traceable.svg",
+    "summary": "We study whether a researcher can trace a malware classification back to individual functions in a Kolmogorov–Arnold network trained on memory data.",
+    "metadata_source": "Author CV, updated November 2026",
+    "announcement_date": "2026-09-16",
+    "short_venue": "AIAT 2026"
   },
   {
     "slug": "tracex",

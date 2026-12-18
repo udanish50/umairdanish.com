@@ -144,3 +144,39 @@ for (const width of [390, 1440]) {
     await expect(page).toHaveURL(/\/publications\/linear-lens\/$/);
   });
 }
+
+for (const width of [390, 1440]) {
+  test(`Find and cite an accepted paper at ${width}px`, async ({page}) => {
+    await isolateExternalNetwork(page);
+    await page.setViewportSize({width, height:844});
+    const record = '/publications/traceable-kan-malware/';
+    await page.goto('/');
+    await expect(page.locator('.study .takeaway strong')).toHaveText(['HyperEnergy', 'PGMN', 'KARN', 'GLIPS']);
+    await expect(page.locator('.updates')).toContainText('AIAT 2026');
+    await page.locator('.study [data-cite]').first().click();
+    const citation = page.getByRole('dialog', {name:'Cite this paper'});
+    await expect(citation).toBeVisible();
+    await expect(citation.locator('code')).toContainText('Leveraging Hypernetworks');
+    await expect(citation.locator('a')).toHaveAttribute('download','hypernetworks-learnable-kernels.bib');
+    await page.keyboard.press('Escape');
+    await expect(citation).toBeHidden();
+    await page.locator('.find-site').click();
+    await page.locator('.finder input').fill('AIAT 2026');
+    await page.locator(`.matches a[href="${record}"]`).click();
+    await expect(page.locator('h1')).toContainText('Interpretable by Design');
+    await expect(page.locator('#citation code')).toContainText('A. Marrington');
+    await page.goto('/publications.html');
+    await page.getByLabel('Search publications').fill('AIAT 2026');
+    const rows = page.locator('.archive-paper');
+    await expect(rows).toHaveCount(1);
+    await expect(rows.locator('.archive-status')).toHaveText('Accepted');
+    await rows.locator('[data-cite]').click();
+    await expect(citation.locator('code')).toContainText('Interpretable by Design');
+    await expect(citation.locator('code')).toContainText('Accepted for publication');
+    await expect(citation.locator('a')).toHaveAttribute('download','traceable-kan-malware.bib');
+    const bib = await (await page.request.get('/assets/docs/publications.bib')).text();
+    const archive = await (await page.request.get('/assets/data/publications.json')).json();
+    expect(bib.match(/^@/gm)).toHaveLength(archive.length);
+    for (const paper of archive) expect(bib).toContain('/publications/' + paper.slug + '/}');
+  });
+}

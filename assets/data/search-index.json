@@ -86,7 +86,7 @@
   {
     "kind": "Page",
     "title": "Publications",
-    "summary": "Top research impact, recent and accepted work, and the full publication archive.",
+    "summary": "Search accepted and published papers, find code, and download BibTeX citations.",
     "url": "/publications.html",
     "tags": [
       "papers",
@@ -326,7 +326,8 @@
       "Journal",
       "Published",
       "IEEE Transactions on Human-Machine Systems",
-      "2025"
+      "2025",
+      "GLIPS"
     ],
     "description": " · Resources: code, GitHub, research software"
   },
@@ -340,7 +341,8 @@
       "Journal",
       "Published",
       "Energy Reports",
-      "2025"
+      "2025",
+      "KARN"
     ],
     "description": " · Resources: PDF, author-hosted paper, code, GitHub, research software"
   },
@@ -354,7 +356,8 @@
       "Journal",
       "Published",
       "Energy and AI",
-      "2025"
+      "2025",
+      "PGMN"
     ],
     "description": " · Resources: code, GitHub, research software"
   },
@@ -423,7 +426,8 @@
       "Journal",
       "Published",
       "IEEE Transactions on Power Delivery",
-      "2024"
+      "2024",
+      "HyperEnergy"
     ],
     "description": " · Resources: PDF, author-hosted paper, code, GitHub, research software"
   },
@@ -651,11 +655,18 @@
     "kind": "Publication",
     "title": "Interpretable by Design: Traceable Edge-Function Kolmogorov–Arnold Networks for Memory-Forensic Malware Detection",
     "url": "/publications/traceable-kan-malware/",
-    "summary": "2026 6th International Conference on Artificial Intelligence and Application Technologies (AIAT) · Accepted",
+    "summary": "AIAT 2026 · Accepted for publication and oral presentation in Tokyo, Japan.",
     "tags": [
       "2026",
       "Interpretability",
-      "Conference"
+      "Conference",
+      "AIAT 2026",
+      "Memory forensics",
+      "Kolmogorov–Arnold networks",
+      "Malware detection",
+      "Farkhund Iqbal",
+      "Benjamin C. M. Fung",
+      "Andrew Marrington"
     ]
   },
   {

@@ -4,8 +4,29 @@
 <id>https://umairdanish.com/</id>
 <link href="https://umairdanish.com/feed.xml" rel="self"/>
 <link href="https://umairdanish.com/"/>
-<updated>2026-08-07T19:30:00-04:00</updated>
+<updated>2026-12-18T00:00:00-05:00</updated>
 <author><name>Muhammad Umair Danish</name><uri>https://umairdanish.com/</uri></author>
+<entry>
+<title>Interpretable by Design at AIAT 2026</title>
+<id>https://umairdanish.com/publications/traceable-kan-malware/</id>
+<link href="https://umairdanish.com/publications/traceable-kan-malware/"/>
+<updated>2026-12-18T00:00:00-05:00</updated>
+<summary>Our paper on tracing predictions in memory-forensic malware detection was accepted for publication and oral presentation at AIAT 2026 in Tokyo, Japan.</summary>
+</entry>
+<entry>
+<title>Clinical prediction study published in the AAAI Symposium Series</title>
+<id>https://umairdanish.com/publications/representational-work-clinical/</id>
+<link href="https://umairdanish.com/publications/representational-work-clinical/"/>
+<updated>2026-12-18T00:00:00-05:00</updated>
+<summary>Umair Rehman, A. Narayan, and I studied how much representational work a neural network requires to make a clinical prediction.</summary>
+</entry>
+<entry>
+<title>IEEE CogMI 2026 accepts our paper on explanation intent</title>
+<id>https://umairdanish.com/publications/explanation-intent-xai/</id>
+<link href="https://umairdanish.com/publications/explanation-intent-xai/"/>
+<updated>2026-12-18T00:00:00-05:00</updated>
+<summary>Our study asks how the reason someone seeks an explanation affects their use of a neural network’s predictions.</summary>
+</entry>
 <entry>
 <title>Cognitive Effects of Textual, Graphical, and Interactive Explanations in Explainable Artificial Intelligence</title>
 <id>https://umairdanish.com/publications/cognitive-effects-xai/</id>
