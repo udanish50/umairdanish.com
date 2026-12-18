@@ -26,14 +26,25 @@ async function clearPreference(page){
   });
 }
 
-test('System is the first-visit default and follows the OS',async({browser})=>{
+test('Light is the first-visit default and System follows the OS when selected',async({browser})=>{
   const context=await browser.newContext({viewport:{width:1280,height:800},colorScheme:'dark'});
   const page=await context.newPage();
   await isolateExternalNetwork(page);
   await page.goto('/',{waitUntil:'domcontentloaded'});
   await page.evaluate(()=>{localStorage.removeItem('ud-appearance');localStorage.removeItem('theme')});
   await page.reload({waitUntil:'domcontentloaded'});
-  await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.themeMode)).toBe('system');
+  const root = page.locator('html');
+  await expect(root).toHaveAttribute('data-theme-mode','light');
+  await expect(root).toHaveAttribute('data-theme','light');
+  await page.locator('.v282-appearance--home-desktop .v282-appearance-trigger').click();
+  await page.locator('.v282-appearance--home-desktop [data-theme-choice="system"]').click();
+  await expect(root).toHaveAttribute('data-theme-mode','system');
+  await expect(root).toHaveAttribute('data-theme','dark');
+  await page.emulateMedia({colorScheme:'light'});
+  await expect(root).toHaveAttribute('data-theme','light');
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.goto('/research.html',{waitUntil:'domcontentloaded'});
+  await expect(root).toHaveAttribute('data-theme-mode','system');
   await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.theme)).toBe('dark');
   await context.close();
 });

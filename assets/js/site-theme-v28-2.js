@@ -36,9 +36,9 @@
   function storedMode() {
     try {
       const value = localStorage.getItem(STORAGE_KEY);
-      return ALLOWED.has(value) ? value : "system";
+      return ALLOWED.has(value) ? value : "light";
     } catch (_) {
-      return "system";
+      return "light";
     }
   }
 
@@ -50,7 +50,7 @@
   }
 
   function apply(mode, persist = false) {
-    mode = ALLOWED.has(mode) ? mode : "system";
+    mode = ALLOWED.has(mode) ? mode : "light";
     const effective = effectiveTheme(mode);
     const root = document.documentElement;
 
@@ -122,7 +122,7 @@
       '<strong>Appearance</strong><small>Choose how this site looks on this device.</small>';
     menu.appendChild(heading);
 
-    ["system", "light", "dark", "night"].forEach(key => menu.appendChild(optionButton(key)));
+    ["light", "system", "dark", "night"].forEach(key => menu.appendChild(optionButton(key)));
 
     trigger.addEventListener("click", event => {
       event.stopPropagation();

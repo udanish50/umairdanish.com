@@ -4,10 +4,10 @@ Academic website for Muhammad Umair Danish, PhD.
 
 ## Design
 
-The portfolio uses a white background, a deep blue-green introduction, teal links, and locally hosted Source Serif 4 and Inter fonts. The homepage features selected publications and news, followed by the dated Scholar snapshot, software, and contact information. The visitor map is on About.
+The portfolio uses an ivory background, a softly shaded introduction, burgundy links, and locally hosted Source Serif 4 and Inter fonts. The homepage features selected publications and news, followed by the dated Scholar snapshot, software, and contact information. The visitor map is on About.
 
 - `assets/css/folio.css` defines the shared typography, colors, responsive masthead, and homepage layout. Font licenses are in `assets/licenses/`.
-- Academic pages use a static masthead and footer, with search and mobile controls in `assets/js/site.js`. The system, light, dark, and night preferences are shared across pages.
+- Academic pages use a static masthead and footer, with search and mobile controls in `assets/js/site.js`. Light is the default on first visit. Explicit light, system, dark, and night preferences persist across pages.
 - The publication archive supports direct links such as `/publications.html?type=Journal` and `/publications.html?status=Accepted`.
 - Keep the selected publications and news in `index.html` in sync with their source records. Preserve the data attributes used by the scheduled Scholar refresh. The four SVG illustrations are conceptual diagrams. The short project names also appear in the publication search index.
 - After editing publication metadata, run `python3 scripts/build_citations.py` to update the full bibliography and each paper’s citation block. New paper pages need a `<div id="citation"></div>` placeholder. The Cite links open a single record from that bibliography or fall back to the paper page.

@@ -1,12 +1,12 @@
-const CACHE='udanish-folio-3';
+const CACHE='udanish-folio-4';
 const CORE=[
-  '/assets/js/cite.js','/assets/docs/publications.bib','/assets/images/surface.svg',
+  '/assets/js/cite.js','/assets/docs/publications.bib','/assets/images/surface.svg?v=40',
   '/assets/images/visuals/traceable.svg','/publications/traceable-kan-malware/',
-  '/assets/css/folio.css?v=39','/assets/css/site-responsive-v28-2.css?v=28.2.4',
+  '/assets/css/folio.css?v=40','/assets/css/site-responsive-v28-2.css?v=28.2.4',
   '/assets/fonts/inter.woff2','/assets/fonts/source-serif-4.woff2',
   '/assets/images/graduation-hero-mobile.webp','/assets/images/signature.svg',
-  '/assets/images/field.svg','/assets/images/hyper-study.svg','/assets/images/building-study.svg','/assets/images/load-study.svg','/assets/images/image-study.svg',
-  '/assets/js/site-theme-v28-2.js?v=28.2.4',
+  '/assets/images/field.svg?v=40','/assets/images/hyper-study.svg?v=40','/assets/images/building-study.svg','/assets/images/load-study.svg','/assets/images/image-study.svg',
+  '/assets/js/site-theme-v28-2.js?v=28.2.5',
   '/software/algolens/','/software/structure-doctor/','/software/edgecase-forge/','/software/algotwin/','/software/refactor-ds/','/assets/css/dsa-suite-v1.css','/assets/js/dsa-suite-engine.js','/assets/js/dsa-suite-app.js','/assets/js/dsa-suite-data.js','/software/linear-lens/','/assets/css/linear-lens-v21.css','/assets/js/linear-lens-engine.js','/assets/js/linear-lens-app.js',
   '/software.html','/software/core-norm/','/assets/css/software-v19.css','/assets/data/software.json','/assets/js/software-catalog.js','/assets/js/core-norm-evidence.js',
   '/assets/js/core-norm-engine.js','/assets/js/core-norm-app.js',
